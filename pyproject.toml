@@ -1,0 +1,44 @@
+[project]
+name = "mircoskydive"
+version = "0.1.0"
+description = "MicroSkydive：极简的视觉模型桌面操控助手"
+readme = "README.md"
+authors = [
+    { name = "zhangst0413", email = "zhangst0413@qq.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "openai>=3.74.1",
+    "pillow>=11",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.14",
+    "ty>=0.0.1",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple"
+default = true
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.scripts]
+mircoskydive = "mircoskydive:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
